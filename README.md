@@ -52,7 +52,8 @@ Themed: snacks.nvim, blink.cmp, blink.indent, which-key, bufferline, trouble, gi
 neogit, flash, nvim-dap, grug-far, lazy.nvim, time-machine, obsidian.nvim. Plugins that link to the editor's groups
 (diagnostics, diffs, floats) follow without entries of their own.
 
-obsidian.nvim sets its own colors over the colorscheme's unless its `ui.hl_groups` option is `{}`.
+obsidian.nvim sets its own colors over the colorscheme's. To use the theme's, set `ui = { hl_groups = vim.NIL }` in its
+options: it merges `ui` into its defaults, so `{}` would keep them.
 
 ## Credits
 

@@ -56,9 +56,9 @@ function M.css(c)
     "body {",
   }
   local scale = {
-    { "1.25em", 600, "normal" },
-    { "1.15em", 600, "normal" },
-    { "1.075em", 500, "normal" },
+    { "1.3em", 600, "normal" },
+    { "1.2em", 600, "normal" },
+    { "1.1em", 500, "normal" },
     { "1em", 500, "normal" },
     { "0.9em", 500, "small-caps" },
     { "0.85em", 400, "small-caps" },
@@ -69,7 +69,7 @@ function M.css(c)
     lines[#lines + 1] = ("  --h%d-variant: %s;"):format(i, hd[3])
   end
   vim.list_extend(lines, {
-    "  --inline-title-size: 1.25em;",
+    "  --inline-title-size: 1.3em;",
     "  --inline-title-weight: 600;",
     "}",
     "",

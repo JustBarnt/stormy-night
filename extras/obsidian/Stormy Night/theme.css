@@ -2,13 +2,13 @@
 
 /* Heading scale after Minimal by Steph Ango (MIT), a step larger: small steps, no giant headings. */
 body {
-  --h1-size: 1.25em;
+  --h1-size: 1.3em;
   --h1-weight: 600;
   --h1-variant: normal;
-  --h2-size: 1.15em;
+  --h2-size: 1.2em;
   --h2-weight: 600;
   --h2-variant: normal;
-  --h3-size: 1.075em;
+  --h3-size: 1.1em;
   --h3-weight: 500;
   --h3-variant: normal;
   --h4-size: 1em;
@@ -20,7 +20,7 @@ body {
   --h6-size: 0.85em;
   --h6-weight: 400;
   --h6-variant: small-caps;
-  --inline-title-size: 1.25em;
+  --inline-title-size: 1.3em;
   --inline-title-weight: 600;
 }
 

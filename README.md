@@ -64,7 +64,7 @@ options: it merges `ui` into its defaults, so `{}` would keep them.
 
 ## Obsidian
 
-`extras/obsidian/Stormy Night/` is an Obsidian theme (dark only) with headings scaled like Minimal's: small steps, no
+`extras/obsidian/Stormy Night/` is an Obsidian theme (dark only) with headings scaled a step above Minimal's: small steps, no
 giant headings. Copy the folder into `<vault>/.obsidian/themes/`, keeping its name, then pick **Stormy Night** under
 Settings → Appearance → Themes. Obsidian Sync carries it to other devices when **Themes and snippets** is on.
 

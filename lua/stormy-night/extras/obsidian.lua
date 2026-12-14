@@ -52,15 +52,15 @@ function M.css(c)
   local lines = {
     "/* Stormy Night for Obsidian. Generated from the stormy-night palette by scripts/extras.lua; don't edit by hand. */",
     "",
-    "/* Heading scale after Minimal by Steph Ango (MIT): small steps, no giant headings. */",
+    "/* Heading scale after Minimal by Steph Ango (MIT), a step larger: small steps, no giant headings. */",
     "body {",
   }
   local scale = {
-    { "1.125em", 600, "normal" },
-    { "1.05em", 600, "normal" },
+    { "1.25em", 600, "normal" },
+    { "1.15em", 600, "normal" },
+    { "1.075em", 500, "normal" },
     { "1em", 500, "normal" },
-    { "0.9em", 500, "normal" },
-    { "0.85em", 500, "small-caps" },
+    { "0.9em", 500, "small-caps" },
     { "0.85em", 400, "small-caps" },
   }
   for i, hd in ipairs(scale) do
@@ -69,7 +69,7 @@ function M.css(c)
     lines[#lines + 1] = ("  --h%d-variant: %s;"):format(i, hd[3])
   end
   vim.list_extend(lines, {
-    "  --inline-title-size: 1.125em;",
+    "  --inline-title-size: 1.25em;",
     "  --inline-title-weight: 600;",
     "}",
     "",

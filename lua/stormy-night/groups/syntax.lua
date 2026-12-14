@@ -1,0 +1,220 @@
+-- Code: syntax groups, Treesitter captures, LSP semantic tokens and completion kinds. styles.keywords applies to every
+-- keyword group, if/for included, and styles.functions to every function group.
+local Util = require("stormy-night.util")
+
+local M = {}
+
+---@param spec vim.api.keyset.highlight
+---@param style? vim.api.keyset.highlight
+local function with(spec, style)
+  return style and vim.tbl_extend("force", spec, style) or spec
+end
+
+---@param c stormy-night.Colors
+---@param opts stormy-night.Config
+---@return table<string, vim.api.keyset.highlight|string>
+function M.get(c, opts)
+  local s = opts.styles
+  local builtin_type = Util.blend(c.type, 0.8, c.bg)
+  -- stylua: ignore
+  local ret = {
+    -- Vim syntax groups
+    Comment                         = with({ fg = c.comment }, s.comments),
+    Constant                        = { fg = c.orange },
+    String                          = { fg = c.green },
+    Character                       = { fg = c.green },
+    Number                          = "Constant",
+    Boolean                         = "Constant",
+    Float                           = "Constant",
+    Identifier                      = with({ fg = c.magenta }, s.variables),
+    Function                        = with({ fg = c.blue }, s.functions),
+    Statement                       = with({ fg = c.magenta }, s.keywords),
+    Conditional                     = "Statement",
+    Repeat                          = "Statement",
+    Label                           = "Statement",
+    Exception                       = "Statement",
+    Operator                        = { fg = c.blue5 },
+    Keyword                         = with({ fg = c.cyan }, s.keywords),
+    PreProc                         = { fg = c.cyan },
+    Include                         = "PreProc",
+    Define                          = "PreProc",
+    Macro                           = "PreProc",
+    PreCondit                       = "PreProc",
+    Type                            = { fg = c.type },
+    StorageClass                    = "Type",
+    Structure                       = "Type",
+    Typedef                         = "Type",
+    Special                         = { fg = c.blue1 },
+    SpecialChar                     = "Special",
+    Tag                             = "Special",
+    Delimiter                       = "Special",
+    SpecialComment                  = "Special",
+    Debug                           = { fg = c.orange },
+    Underlined                      = { underline = true },
+    Bold                            = { fg = c.fg, bold = true },
+    Italic                          = { fg = c.fg, italic = true },
+    Error                           = { fg = c.error },
+    Todo                            = { fg = c.bg, bg = c.yellow },
+
+    -- Treesitter
+    ["@annotation"]                 = "PreProc",
+    ["@attribute"]                  = "PreProc",
+    ["@boolean"]                    = "Boolean",
+    ["@character"]                  = "Character",
+    ["@character.printf"]           = "SpecialChar",
+    ["@character.special"]          = "SpecialChar",
+    ["@comment"]                    = "Comment",
+    ["@comment.error"]              = { fg = c.error },
+    ["@comment.hint"]               = { fg = c.hint },
+    ["@comment.info"]               = { fg = c.info },
+    ["@comment.note"]               = { fg = c.hint },
+    ["@comment.todo"]               = { fg = c.todo },
+    ["@comment.warning"]            = { fg = c.warning },
+    ["@constant"]                   = "Constant",
+    ["@constant.builtin"]           = "Special",
+    ["@constant.macro"]             = "Define",
+    ["@constructor"]                = { fg = c.magenta },
+    ["@constructor.tsx"]            = { fg = c.type },
+    ["@diff.delta"]                 = "DiffChange",
+    ["@diff.minus"]                 = "DiffDelete",
+    ["@diff.plus"]                  = "DiffAdd",
+    ["@function"]                   = "Function",
+    ["@function.builtin"]           = with({ fg = c.blue1 }, s.functions),
+    ["@function.call"]              = "@function",
+    ["@function.macro"]             = "Macro",
+    ["@function.method"]            = "Function",
+    ["@function.method.call"]       = "@function.method",
+    ["@keyword"]                    = with({ fg = c.purple }, s.keywords),
+    ["@keyword.conditional"]        = "Conditional",
+    ["@keyword.coroutine"]          = "@keyword",
+    ["@keyword.debug"]              = "Debug",
+    ["@keyword.directive"]          = "PreProc",
+    ["@keyword.directive.define"]   = "Define",
+    ["@keyword.exception"]          = "Exception",
+    ["@keyword.function"]           = with({ fg = c.magenta }, s.keywords),
+    ["@keyword.import"]             = with({ fg = c.cyan }, s.keywords),
+    ["@keyword.operator"]           = with({ fg = c.blue5 }, s.keywords),
+    ["@keyword.repeat"]             = "Repeat",
+    ["@keyword.return"]             = "@keyword",
+    ["@keyword.storage"]            = "StorageClass",
+    ["@label"]                      = { fg = c.blue },
+    ["@markup"]                     = "@none",
+    ["@markup.emphasis"]            = { italic = true },
+    ["@markup.environment"]         = "Macro",
+    ["@markup.environment.name"]    = "Type",
+    ["@markup.heading"]             = "Title",
+    ["@markup.italic"]              = { italic = true },
+    ["@markup.link"]                = { fg = c.teal },
+    ["@markup.link.label"]          = "SpecialChar",
+    ["@markup.link.label.symbol"]   = "Identifier",
+    ["@markup.link.url"]            = "Underlined",
+    ["@markup.list"]                = { fg = c.blue5 },
+    ["@markup.list.checked"]        = { fg = c.green1 },
+    ["@markup.list.markdown"]       = { fg = c.orange, bold = true },
+    ["@markup.list.unchecked"]      = { fg = c.blue },
+    ["@markup.math"]                = "Special",
+    ["@markup.raw"]                 = "String",
+    ["@markup.raw.markdown_inline"] = { fg = c.blue, bg = c.terminal_black },
+    ["@markup.strikethrough"]       = { strikethrough = true },
+    ["@markup.strong"]              = { bold = true },
+    ["@markup.underline"]           = { underline = true },
+    ["@module"]                     = "Include",
+    ["@module.builtin"]             = { fg = c.red },
+    ["@namespace.builtin"]          = "@variable.builtin",
+    ["@none"]                       = {},
+    ["@number"]                     = "Number",
+    ["@number.float"]               = "Float",
+    ["@operator"]                   = { fg = c.blue5 },
+    ["@property"]                   = { fg = c.green1 },
+    ["@punctuation.bracket"]        = { fg = c.fg_dark },
+    ["@punctuation.delimiter"]      = { fg = c.blue5 },
+    ["@punctuation.special"]        = { fg = c.blue5 },
+    ["@punctuation.special.markdown"] = { fg = c.orange },
+    ["@string"]                     = "String",
+    ["@string.documentation"]       = { fg = c.yellow },
+    ["@string.escape"]              = { fg = c.magenta },
+    ["@string.regexp"]              = { fg = c.blue6 },
+    ["@tag"]                        = "Label",
+    ["@tag.attribute"]              = "@property",
+    ["@tag.delimiter"]              = "Delimiter",
+    ["@tag.delimiter.tsx"]          = { fg = Util.blend(c.blue, 0.7, c.bg) },
+    ["@tag.tsx"]                    = { fg = c.red },
+    ["@tag.javascript"]             = { fg = c.red },
+    ["@type"]                       = "Type",
+    ["@type.builtin"]               = { fg = builtin_type },
+    ["@type.definition"]            = "Typedef",
+    ["@type.qualifier"]             = "@keyword",
+    ["@variable"]                   = with({ fg = c.fg }, s.variables),
+    ["@variable.builtin"]           = { fg = c.red },
+    ["@variable.member"]            = { fg = c.green1 },
+    ["@variable.parameter"]         = { fg = c.parameter },
+    ["@variable.parameter.builtin"] = { fg = Util.blend(c.parameter, 0.8, c.fg) },
+
+    -- LSP semantic tokens
+    ["@lsp.type.boolean"]                      = "@boolean",
+    ["@lsp.type.builtinType"]                  = "@type.builtin",
+    ["@lsp.type.comment"]                      = "@comment",
+    ["@lsp.type.decorator"]                    = "@attribute",
+    ["@lsp.type.deriveHelper"]                 = "@attribute",
+    ["@lsp.type.enum"]                         = "@type",
+    ["@lsp.type.enumMember"]                   = "@constant",
+    ["@lsp.type.escapeSequence"]               = "@string.escape",
+    ["@lsp.type.formatSpecifier"]              = "@markup.list",
+    ["@lsp.type.generic"]                      = "@variable",
+    ["@lsp.type.interface"]                    = { fg = Util.blend(c.type, 0.7, c.fg) },
+    ["@lsp.type.keyword"]                      = "@keyword",
+    ["@lsp.type.lifetime"]                     = "@keyword.storage",
+    ["@lsp.type.namespace"]                    = "@module",
+    ["@lsp.type.namespace.python"]             = "@variable",
+    ["@lsp.type.number"]                       = "@number",
+    ["@lsp.type.operator"]                     = "@operator",
+    ["@lsp.type.parameter"]                    = "@variable.parameter",
+    ["@lsp.type.property"]                     = "@property",
+    ["@lsp.type.selfKeyword"]                  = "@variable.builtin",
+    ["@lsp.type.selfTypeKeyword"]              = "@variable.builtin",
+    ["@lsp.type.string"]                       = "@string",
+    ["@lsp.type.typeAlias"]                    = "@type.definition",
+    ["@lsp.type.unresolvedReference"]          = { undercurl = true, sp = c.error },
+    ["@lsp.type.variable"]                     = {}, -- Treesitter colors regular variables
+    ["@lsp.typemod.class.defaultLibrary"]      = "@type.builtin",
+    ["@lsp.typemod.enum.defaultLibrary"]       = "@type.builtin",
+    ["@lsp.typemod.enumMember.defaultLibrary"] = "@constant.builtin",
+    ["@lsp.typemod.function.defaultLibrary"]   = "@function.builtin",
+    ["@lsp.typemod.keyword.async"]             = "@keyword.coroutine",
+    ["@lsp.typemod.keyword.injected"]          = "@keyword",
+    ["@lsp.typemod.macro.defaultLibrary"]      = "@function.builtin",
+    ["@lsp.typemod.method.defaultLibrary"]     = "@function.builtin",
+    ["@lsp.typemod.operator.injected"]         = "@operator",
+    ["@lsp.typemod.string.injected"]           = "@string",
+    ["@lsp.typemod.struct.defaultLibrary"]     = "@type.builtin",
+    ["@lsp.typemod.type.defaultLibrary"]       = "@type.builtin",
+    ["@lsp.typemod.typeAlias.defaultLibrary"]  = "@type.builtin",
+    ["@lsp.typemod.variable.callable"]         = "@function",
+    ["@lsp.typemod.variable.defaultLibrary"]   = "@variable.builtin",
+    ["@lsp.typemod.variable.injected"]         = "@variable",
+    ["@lsp.typemod.variable.static"]           = "@constant",
+  }
+
+  for i, color in ipairs(c.rainbow) do
+    ret["@markup.heading." .. i .. ".markdown"] = { fg = color, bold = true, bg = Util.blend(color, 0.1, c.bg) }
+  end
+
+  -- Completion kinds, linked to the syntax group of what they name.
+  -- stylua: ignore
+  local kinds = {
+    Array = "@punctuation.bracket", Boolean = "@boolean", Class = "@type", Color = "Special", Constant = "@constant",
+    Constructor = "@constructor", Enum = "@lsp.type.enum", EnumMember = "@lsp.type.enumMember", Event = "Special",
+    Field = "@variable.member", File = "Normal", Folder = "Directory", Function = "@function",
+    Interface = "@lsp.type.interface", Key = "@variable.member", Keyword = "@lsp.type.keyword",
+    Method = "@function.method", Module = "@module", Namespace = "@module", Null = "@constant.builtin",
+    Number = "@number", Object = "@constant", Operator = "@operator", Package = "@module", Property = "@property",
+    Reference = "@markup.link", Snippet = "Conceal", String = "@string", Struct = "@type", Unit = "@type",
+    Text = "@markup", TypeParameter = "@type", Variable = "@variable", Value = "@string",
+  }
+  for kind, link in pairs(kinds) do
+    ret["LspKind" .. kind] = link
+  end
+  return ret
+end
+
+return M

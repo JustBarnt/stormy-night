@@ -1,0 +1,8 @@
+stormy-night
+
+This colorscheme is derived from tokyonight.nvim (https://github.com/folke/tokyonight.nvim), Copyright Folke
+Lemaitre, licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Taken from it: the Storm palette's syntax colors, and the assignment of colors to highlight groups in
+lua/stormy-night/groups/. Changed: the background and gray colors, the type and parameter colors, the comment color,
+float and popup backgrounds, and the font styles.

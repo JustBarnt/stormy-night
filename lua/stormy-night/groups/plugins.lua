@@ -167,7 +167,7 @@ function M.get(c, opts)
     TimeMachineNormal            = "NormalFloat",
     TimeMachineBorder            = "FloatBorder",
 
-    -- obsidian.nvim. Its ui.hl_groups option overwrites these with its own colors unless the config sets it to {}.
+    -- obsidian.nvim. Its ui.hl_groups option overwrites these with its own colors unless the config sets it to vim.NIL.
     ObsidianTodo                 = { fg = c.blue, bold = true },
     ObsidianDone                 = { fg = c.green1, bold = true },
     ObsidianRightArrow           = { fg = c.orange, bold = true },

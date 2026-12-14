@@ -62,12 +62,21 @@ options: it merges `ui` into its defaults, so `{}` would keep them.
 - **Ghostty:** copy it to `~/.config/ghostty/themes/` and set `theme = stormy-night`, or give `theme` the file's full path.
 - **Rex:** run **Import Theme** from the command palette and pick the file.
 
-The file is generated: after a palette change, run `nvim -l scripts/extras.lua` from the repo root.
+## Obsidian
+
+`extras/obsidian/Stormy Night/` is an Obsidian theme (dark only) with headings scaled a step above Minimal's: small steps, no
+giant headings. Copy the folder into `<vault>/.obsidian/themes/`, keeping its name, then pick **Stormy Night** under
+Settings → Appearance → Themes. Obsidian Sync carries it to other devices when **Themes and snippets** is on.
+
+## Generated files
+
+The files in `extras/` are generated: after a palette change, run `nvim -l scripts/extras.lua` from the repo root.
 
 ## Credits
 
 The syntax colors and most group assignments come from [tokyonight.nvim](https://github.com/folke/tokyonight.nvim)
-by Folke Lemaitre, under the Apache License 2.0; see `NOTICE`.
+by Folke Lemaitre, under the Apache License 2.0; see `NOTICE`. The Obsidian theme's heading scale follows
+[Minimal](https://github.com/kepano/obsidian-minimal) by Steph Ango (MIT).
 
 ## License
 

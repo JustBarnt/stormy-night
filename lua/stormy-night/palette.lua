@@ -86,6 +86,14 @@ function M.get(opts)
 
   c.rainbow = { c.blue, c.yellow, c.green, c.teal, c.magenta, c.purple, c.orange, c.red }
 
+  -- The 16 ANSI colors, for :terminal and the Ghostty theme. 9-14 are brighter than 1-6 so bold and bright text stand
+  -- out in a terminal. 8 is dark5, not terminal_black: shells draw hints in it, and those need to stay readable.
+  -- stylua: ignore
+  c.terminal = {
+    c.black,          c.red,     c.green,   c.yellow,  c.blue,    c.magenta, c.cyan,    c.fg_dark,
+    c.dark5,          "#ff899d", "#9fe044", "#faba4a", "#8db0ff", "#c7a9ff", "#a4daff", c.fg,
+  }
+
   if opts.on_colors then
     opts.on_colors(c)
   end

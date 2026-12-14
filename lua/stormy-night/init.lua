@@ -29,12 +29,7 @@ end
 
 ---@param c stormy-night.Colors
 local function terminal(c)
-  -- stylua: ignore
-  local colors = {
-    c.black, c.red, c.green, c.yellow, c.blue, c.magenta, c.cyan, c.fg_dark,
-    c.terminal_black, c.red, c.green, c.yellow, c.blue, c.magenta, c.cyan, c.fg,
-  }
-  for i, color in ipairs(colors) do
+  for i, color in ipairs(c.terminal) do
     vim.g["terminal_color_" .. (i - 1)] = color
   end
 end

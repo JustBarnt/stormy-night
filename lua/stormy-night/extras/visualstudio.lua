@@ -186,4 +186,174 @@ function M.pkgdef(sections)
   return lines
 end
 
+-- The editor's color categories, by the names VS gives them. The C++, C# and editor-surface items all live in the
+-- MEF category; Dark splits them over several sections, but a section is only a registry key.
+M.category = {
+  ["Text Editor MEF Items"] = "{75a05685-00a8-4ded-bae5-e7a50bfa929a}",
+  ["Text Editor Language Service Items"] = "{e0187991-b458-4f7e-8ca9-42c9a573b56c}",
+  ["Text Editor Text Manager Items"] = "{58e96763-1d3b-4e05-b6ba-ff7115fd0b7b}",
+  ["Text Editor Text Marker Items"] = "{ff349800-ea43-46c1-8c98-878e78f46501}",
+}
+local section_order = {
+  "Text Editor Text Manager Items",
+  "Text Editor Language Service Items",
+  "Text Editor MEF Items",
+  "Text Editor Text Marker Items",
+}
+
+-- "Use the default" for the half of an item a color doesn't set, as Dark writes it.
+local auto = { type = M.type.automatic, rgba = { 0, 0, 0, 0 } }
+
+--- The editor's items, mapped from the Neovim theme's groups (see the plan doc's color mapping). Each name goes in
+--- every category Dark defines it in; names Dark leaves at their defaults (Roslyn's field name and others) go in MEF.
+---@param c stormy-night.Colors
+---@return { name: string, categories: stormy-night.vs.Category[] }[]
+function M.sections(c)
+  local blend = function(color, alpha, base)
+    return require("stormy-night.util").blend(color, alpha, base or c.bg)
+  end
+  local items = {}
+  for name in pairs(M.category) do
+    items[name] = {}
+  end
+  local function put(cats, name, bg, fg)
+    for _, cat in ipairs(cats) do
+      table.insert(items[cat], { name = name, bg = bg and M.raw(bg) or auto, fg = fg and M.raw(fg) or auto })
+    end
+  end
+  local MEF, LS, TM, MARK =
+    "Text Editor MEF Items",
+    "Text Editor Language Service Items",
+    "Text Editor Text Manager Items",
+    "Text Editor Text Marker Items"
+  -- Code colors set the foreground only.
+  local function fg(cats, color, names)
+    for _, name in ipairs(names) do
+      put(cats, name, nil, color)
+    end
+  end
+
+  -- Base kinds, shared by every language. Both categories carry them in Dark.
+  fg({ MEF, LS }, c.fg, { "Identifier" })
+  fg({ LS }, c.fg, { "Text" })
+  fg({ MEF, LS }, c.purple, { "Keyword" })
+  fg({ MEF, LS }, c.comment, { "Comment" })
+  fg({ MEF, LS }, c.green, { "String" })
+  fg({ MEF, LS }, c.orange, { "Number" })
+  fg({ MEF, LS }, c.blue5, { "Operator" })
+  fg({ MEF, LS }, c.cyan, { "Preprocessor Keyword" })
+  fg({ MEF, LS }, c.dark5, { "Excluded Code" })
+  fg({ LS }, c.green, { "String(C# @ Verbatim)" })
+  fg({ LS }, c.type, { "User Types", "User Types(Value types)", "User Types(Delegates)", "User Types(Enums)" })
+  fg({ LS }, c.type, { "User Types(Type parameters)" })
+  fg({ LS }, blend(c.type, 0.7, c.fg), { "User Types(Interfaces)" })
+  fg({ LS }, c.comment, { "XML Comment" })
+
+  -- C++ (IntelliSense semantic colorization).
+  fg({ MEF }, c.magenta, { "CppControlKeywordSyntacticTokenFormat", "CppStringEscapeCharacterSyntacticTokenFormat" })
+  fg({ MEF }, c.purple, { "CppNewDeleteSemanticTokenFormat" })
+  fg({ MEF }, c.red, { "CppParameterSemanticTokenFormat" })
+  fg({ MEF }, c.fg, { "CppLocalVariableSemanticTokenFormat", "CppGlobalVariableSemanticTokenFormat" })
+  fg({ MEF }, c.green1, {
+    "CppMemberFieldSemanticTokenFormat",
+    "CppStaticMemberFieldSemanticTokenFormat",
+    "CppPropertySemanticTokenFormat",
+    "CppEventSemanticTokenFormat",
+  })
+  fg({ MEF }, c.blue, {
+    "CppFunctionSemanticTokenFormat",
+    "CppMemberFunctionSemanticTokenFormat",
+    "CppStaticMemberFunctionSemanticTokenFormat",
+    "CppFunctionTemplateSemanticTokenFormat",
+  })
+  fg({ MEF }, c.type, {
+    "CppTypeSemanticTokenFormat",
+    "CppRefTypeSemanticTokenFormat",
+    "CppValueTypeSemanticTokenFormat",
+    "CppClassTemplateSemanticTokenFormat",
+    "CppGenericTypeSemanticTokenFormat",
+  })
+  fg({ MEF }, c.cyan, {
+    "CppMacroSemanticTokenFormat",
+    "CppNamespaceSemanticTokenFormat",
+    "CppAttributesSyntacticTokenFormat",
+  })
+  fg({ MEF }, c.orange, { "CppEnumSemanticTokenFormat", "CppUDLNumberSemanticTokenFormat" })
+  fg({ MEF }, c.green, { "CppUDLStringSemanticTokenFormat", "CppStringDelimiterCharacterSyntacticTokenFormat" })
+  fg({ MEF }, c.blue5, { "CppOperatorSemanticTokenFormat", "CppMemberOperatorSemanticTokenFormat" })
+  fg({ MEF }, c.dark3, { "CppInlineHintsFormat" })
+
+  -- C# (Roslyn classifications; names from Roslyn's ClassificationTypeNames.cs).
+  fg({ MEF }, c.magenta, { "keyword - control", "string - escape character", "regex - other escape" })
+  fg({ MEF }, c.red, { "parameter name" })
+  fg({ MEF }, c.fg, { "local name" })
+  fg({ MEF }, c.fg_dark, { "punctuation" })
+  fg({ MEF }, c.blue5, { "operator - overloaded" })
+  fg({ MEF }, c.blue, { "method name", "extension method name" })
+  fg({ MEF }, c.green1, { "field name", "property name", "event name" })
+  fg({ MEF }, c.orange, { "enum member name", "constant name" })
+  fg({ MEF }, c.cyan, { "namespace name" })
+  fg({ MEF }, c.type, {
+    "class name",
+    "record class name",
+    "struct name",
+    "record struct name",
+    "delegate name",
+    "enum name",
+    "module name",
+    "type parameter name",
+  })
+  fg({ MEF }, blend(c.type, 0.7, c.fg), { "interface name" })
+  fg({ MEF }, c.green, { "string - verbatim", "regex - text", "regex - self escaped character" })
+  fg({ MEF }, c.cyan, { "regex - character class", "regex - grouping" })
+  fg({ MEF }, c.blue5, { "regex - anchor", "regex - quantifier", "regex - alternation" })
+  fg({ MEF }, c.comment, {
+    "regex - comment",
+    "xml doc comment - comment",
+    "xml doc comment - delimiter",
+    "xml doc comment - name",
+    "xml doc comment - text",
+    "xml doc comment - attribute name",
+    "xml doc comment - attribute quotes",
+    "xml doc comment - attribute value",
+    "xml doc comment - entity reference",
+    "xml doc comment - processing instruction",
+    "xml doc comment - cdata section",
+  })
+  fg({ MEF }, c.dark3, { "inline hints" })
+
+  -- The editor surface.
+  put({ TM }, "Plain Text", c.bg, c.fg)
+  put({ TM }, "Indicator Margin", c.bg, nil)
+  put({ TM, MEF }, "Selected Text", c.bg_visual, nil)
+  put({ TM, MEF }, "Inactive Selected Text", blend(c.bg_visual, 0.5), nil)
+  put({ TM, MEF }, "Visible Whitespace", nil, c.fg_gutter)
+  fg({ MEF }, c.fg_gutter, { "Line Number", "outlining.verticalrule" })
+  fg({ MEF }, c.orange, { "Selected Line Number" })
+  put({ MEF }, "CurrentLineActiveFormat", c.bg_highlight, c.bg_highlight)
+  put({ MEF }, "brace matching", c.fg_gutter, nil)
+  put({ MARK }, "Brace Matching (Rectangle)", c.fg_gutter, nil)
+  put({ MEF }, "MarkerFormatDefinition/HighlightedReference", c.fg_gutter, c.fg)
+  put({ MEF }, "MarkerFormatDefinition/HighlightedWrittenReference", c.fg_gutter, c.fg)
+  put({ MEF }, "MarkerFormatDefinition/HighlightedDefinition", c.fg_gutter, c.fg)
+  put({ MEF }, "MarkerFormatDefinition/FindHighlight", c.bg_search, c.fg)
+  -- Squiggles draw in the foreground.
+  fg({ MEF, MARK }, c.error, { "syntax error", "compiler error" })
+  fg({ MEF, MARK }, c.magenta, { "other error" })
+  fg({ MEF, MARK }, c.warning, { "compiler warning" })
+  fg({ MEF, MARK }, c.hint, { "hinted suggestion" })
+  put({ MEF, MARK }, "Track Changes before save", c.git.change, nil)
+  put({ MEF, MARK }, "Track Changes after save", c.git.add, nil)
+  put({ MARK }, "Bookmark", c.blue0, nil)
+  -- Debugging, as Neovim's DapStoppedLine and breakpoint signs.
+  put({ MEF }, "Current Statement", blend(c.warning, 0.25), c.fg)
+  put({ MEF }, "Breakpoint (Enabled)", blend(c.error, 0.3), c.fg)
+
+  local out = {}
+  for _, name in ipairs(section_order) do
+    out[#out + 1] = { name = name, categories = { { guid = M.category[name], items = items[name] } } }
+  end
+  return out
+end
+
 return M

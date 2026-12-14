@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="StormyNight.d4d2ef64-92ca-4c41-8a65-2bf61e1ca089" Version="0.2.0" Language="en-US" Publisher="JustBarnt" />
+    <DisplayName>Stormy Night</DisplayName>
+    <Description xml:space="preserve">A dark theme matching the stormy-night Neovim colorscheme.</Description>
+    <License>LICENSE</License>
+    <Tags>theme, dark, color theme</Tags>
+  </Metadata>
+  <Installation>
+    <!-- Community covers Professional and Enterprise too. -->
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0, )">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" DisplayName="Visual Studio core editor" Version="[18.0, )" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="StormyNight.pkgdef" />
+  </Assets>
+</PackageManifest>

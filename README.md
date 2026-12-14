@@ -68,9 +68,20 @@ options: it merges `ui` into its defaults, so `{}` would keep them.
 giant headings. Copy the folder into `<vault>/.obsidian/themes/`, keeping its name, then pick **Stormy Night** under
 Settings → Appearance → Themes. Obsidian Sync carries it to other devices when **Themes and snippets** is on.
 
+## Visual Studio
+
+`extras/visualstudio/` builds a Visual Studio 2026 theme (dark only) that colors the editor like the Neovim theme and falls
+back to Dark for the rest of the UI. Themes in Visual Studio set colors only, so there's no italic or bold.
+
+1. Build it with `pwsh extras/visualstudio/build.ps1`. It writes
+   `extras/visualstudio/bin/Release/net472/StormyNight.vsix`.
+2. Close Visual Studio, then open the `.vsix` to install it.
+3. Pick **Stormy Night** under Tools → Theme.
+
 ## Generated files
 
-The files in `extras/` are generated: after a palette change, run `nvim -l scripts/extras.lua` from the repo root.
+The theme files in `extras/` are generated: after a palette change, run `nvim -l scripts/extras.lua` from the repo root.
+The Visual Studio project files beside `StormyNight.pkgdef` are written by hand.
 
 ## Credits
 

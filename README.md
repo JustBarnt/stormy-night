@@ -55,6 +55,15 @@ neogit, flash, nvim-dap, grug-far, lazy.nvim, time-machine, obsidian.nvim. Plugi
 obsidian.nvim sets its own colors over the colorscheme's. To use the theme's, set `ui = { hl_groups = vim.NIL }` in its
 options: it merges `ui` into its defaults, so `{}` would keep them.
 
+## Ghostty and Rex
+
+`extras/ghostty/stormy-night` is the same palette as a Ghostty theme.
+
+- **Ghostty:** copy it to `~/.config/ghostty/themes/` and set `theme = stormy-night`, or give `theme` the file's full path.
+- **Rex:** run **Import Theme** from the command palette and pick the file.
+
+The file is generated: after a palette change, run `nvim -l scripts/extras.lua` from the repo root.
+
 ## Credits
 
 The syntax colors and most group assignments come from [tokyonight.nvim](https://github.com/folke/tokyonight.nvim)

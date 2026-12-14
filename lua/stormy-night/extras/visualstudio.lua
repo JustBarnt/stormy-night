@@ -193,12 +193,16 @@ M.category = {
   ["Text Editor Language Service Items"] = "{e0187991-b458-4f7e-8ca9-42c9a573b56c}",
   ["Text Editor Text Manager Items"] = "{58e96763-1d3b-4e05-b6ba-ff7115fd0b7b}",
   ["Text Editor Text Marker Items"] = "{ff349800-ea43-46c1-8c98-878e78f46501}",
+  Shell = "{73708ded-2d56-4aad-b8eb-73b20d3f4bff}",
+  ShellInternal = "{5af241b7-5627-4d12-bfb1-2b67d11127d7}",
 }
 local section_order = {
   "Text Editor Text Manager Items",
   "Text Editor Language Service Items",
   "Text Editor MEF Items",
   "Text Editor Text Marker Items",
+  "Shell",
+  "ShellInternal",
 }
 
 -- "Use the default" for the half of an item a color doesn't set, as Dark writes it.
@@ -351,6 +355,81 @@ function M.sections(c)
   -- Debugging, as Neovim's DapStoppedLine and breakpoint signs.
   put({ MEF }, "Current Statement", blend(c.warning, 0.25), c.fg)
   put({ MEF }, "Breakpoint (Enabled)", blend(c.error, 0.3), c.fg)
+
+  -- The UI: VS 2026 draws it from the Fluent fills in Shell and ShellInternal. Dark's steps, darkest to lightest,
+  -- become the Neovim theme's backgrounds; the accent is TabLineSel's blue. The rest falls back to Dark.
+  local function fill(cat, list)
+    for name, color in pairs(list) do
+      -- A fill has no foreground: encode writes a missing color as "none".
+      table.insert(items[cat], { name = name, bg = M.raw(color) })
+    end
+  end
+  local function alpha(color, a)
+    return color .. ("%02x"):format(a)
+  end
+  local accent = c.blue
+  local accent_text = blend(c.blue, 0.5, c.fg)
+  fill("Shell", {
+    SolidBackgroundFillBaseAlt = c.black,
+    SolidBackgroundFillSecondary = c.bg_dark1,
+    SolidBackgroundFillBase = c.bg_dark,
+    SolidBackgroundFillTertiary = c.bg,
+    SolidBackgroundFillQuaternary = c.bg_highlight,
+    SolidBackgroundFillQuinary = c.bg_float,
+    SolidBackgroundFillSenary = blend(c.fg_gutter, 0.5, c.bg_float),
+    SurfaceBackgroundFillDefault = c.bg_float,
+    AccentFillDefault = accent,
+    AccentFillSecondary = alpha(accent, 0xe5),
+    AccentFillTertiary = alpha(accent, 0xcc),
+    AccentFillSenary = alpha(accent, 0x1f),
+    AccentFillAlt = accent_text,
+    AccentTextFillPrimary = accent_text,
+    AccentTextFillSecondary = accent_text,
+    AccentTextFillTertiary = accent,
+    AccentFillSelectedTextBackground = c.blue0,
+    AccentFillSelectedTextBackgroundSubtle = alpha(c.blue0, 0x66),
+    TextFillPrimary = c.fg,
+    TextFillSecondary = c.fg_dark,
+    TextFillTertiary = c.dark5,
+    TextFillDisabled = c.dark3,
+    TextOnAccentFillPrimary = c.black,
+    HyperlinkFillPrimary = c.cyan,
+    HyperlinkFillSecondary = c.blue,
+    HyperlinkFillTertiary = alpha(c.blue, 0xe6),
+    SystemFillAttention = c.info,
+    SystemFillCaution = c.warning,
+    SystemFillCautionBackground = blend(c.warning, 0.15, c.bg_dark),
+    SystemFillCritical = c.red,
+    SystemFillCriticalBackground = blend(c.error, 0.2, c.bg_dark),
+    SystemFillSuccess = c.green,
+    SystemFillSuccessBackground = blend(c.green, 0.15, c.bg_dark),
+    ControlSolidFillDefault = c.fg_gutter,
+    CardStrokeDefaultSolid = c.bg_dark1,
+  })
+  fill("ShellInternal", {
+    EnvironmentBackground = c.bg_dark1,
+    EnvironmentBody = c.bg_dark1,
+    EnvironmentBodyText = c.fg,
+    EnvironmentHeader = c.bg_dark,
+    EnvironmentHeaderInactive = c.bg_dark,
+    EnvironmentTab = c.bg_dark,
+    EnvironmentTabInactive = c.bg_dark,
+    EnvironmentBorder = accent,
+    EnvironmentBorderInactive = c.fg_gutter,
+    EnvironmentIndicator = alpha(accent, 0x60),
+    EnvironmentLogo = accent,
+    CaptionControlCloseFillPrimary = c.red1,
+    CaptionControlCloseFillSecondary = alpha(c.red1, 0xe6),
+    StatusBarBackgroundFillBuilding = blend(c.purple, 0.35, c.bg_dark),
+    StatusBarBackgroundFillDebugging = blend(c.orange, 0.35, c.bg_dark),
+    StatusBarBackgroundFillSolutionLoading = blend(c.blue0, 0.6, c.bg_dark),
+  })
+  -- pairs() has no order; sort so the generated file only changes when a color does.
+  for _, cat in ipairs { "Shell", "ShellInternal" } do
+    table.sort(items[cat], function(x, y)
+      return x.name < y.name
+    end)
+  end
 
   local out = {}
   for _, name in ipairs(section_order) do

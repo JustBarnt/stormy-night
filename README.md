@@ -62,6 +62,11 @@ options: it merges `ui` into its defaults, so `{}` would keep them.
 - **Ghostty:** copy it to `~/.config/ghostty/themes/` and set `theme = stormy-night`, or give `theme` the file's full path.
 - **Rex:** run **Import Theme** from the command palette and pick the file.
 
+## Claude Code
+
+`extras/claude-code/stormy-night.json` is a theme for the Claude Code CLI. Copy it to `~/.claude/themes/`, then run
+`/theme` and pick **Stormy Night**. It leaves the terminal's background and ANSI colors to your terminal's theme.
+
 ## Obsidian
 
 `extras/obsidian/Stormy Night/` is an Obsidian theme (dark only) with headings scaled a step above Minimal's: small steps, no

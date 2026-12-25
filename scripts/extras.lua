@@ -15,6 +15,7 @@ local function write(path, lines, opts)
 end
 
 write(root .. "/extras/ghostty/stormy-night", require("stormy-night.extras.ghostty").generate(c))
+write(root .. "/extras/claude-code/stormy-night.json", require("stormy-night.extras.claude-code").generate(c))
 
 local obsidian = require("stormy-night.extras.obsidian")
 local dir = root .. "/extras/obsidian/" .. obsidian.name
